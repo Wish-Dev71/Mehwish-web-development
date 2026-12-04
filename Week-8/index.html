@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkHive - Freelance Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo"><i class="fa-solid fa-briefcase"></i> Work<span>Hive</span></a>
+            
+            <div class="search-bar-header">
+                <input type="text" id="header-search-input" placeholder="Search services or freelancers...">
+                <button id="header-search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <nav class="nav-links" id="nav-menu">
+                <a href="#" class="nav-link active" data-target="home-page">Home</a>
+                <a href="#" class="nav-link" data-target="marketplace-page">Marketplace</a>
+                <a href="#" class="nav-link" data-target="jobs-page">Jobs</a>
+                <a href="#" class="nav-link" data-target="dashboard-page">Dashboard</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="notifications-btn" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="icon-btn" id="favorites-btn" title="Favorites">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="fav-count">0</span>
+                </button>
+                <button class="btn btn-outline" id="login-modal-btn">Log In</button>
+                <button class="btn btn-primary" id="post-job-nav-btn">+ Post Job</button>
+            </div>
+
+            <button class="hamburger" id="hamburger-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container for Dynamic Views -->
+    <main class="main-content">
+
+        <!-- ================= PAGE 1: HOME PAGE ================= -->
+        <section id="home-page" class="page-view active">
+            <header class="hero">
+                <div class="hero-content">
+                    <h1>Find Top Freelance Talent & High-Paying Projects</h1>
+                    <p>Connect with expert web developers, designers, and specialists worldwide.</p>
+                    
+                    <div class="hero-search">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="hero-search-input" placeholder="Try 'Web Development' or 'UI/UX Design'">
+                        <button class="btn btn-primary" id="hero-search-btn">Find Work</button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="section-container">
+                <h2 class="section-title">Popular Categories</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-cat="Web Development">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>Web Development</h3>
+                        <p>1,240+ Active Freelancers</p>
+                    </div>
+                    <div class="category-card" data-cat="UI/UX Design">
+                        <i class="fa-solid fa-pen-nib"></i>
+                        <h3>UI/UX & Design</h3>
+                        <p>850+ Active Freelancers</p>
+                    </div>
+                    <div class="category-card" data-cat="Mobile Apps">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <h3>Mobile Apps</h3>
+                        <p>620+ Active Freelancers</p>
+                    </div>
+                    <div class="category-card" data-cat="Digital Marketing">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <h3>Digital Marketing</h3>
+                        <p>410+ Active Freelancers</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-container">
+                <div class="section-header">
+                    <h2>Featured Services</h2>
+                    <a href="#" class="view-all-link" data-target="marketplace-page">View All Services &rarr;</a>
+                </div>
+                <div class="cards-grid" id="home-featured-services">
+                    <!-- Javascript Dynamic Inject -->
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= PAGE 2: MARKETPLACE ================= -->
+        <section id="marketplace-page" class="page-view">
+            <div class="section-container">
+                <div class="marketplace-layout">
+                    <!-- Filters Sidebar -->
+                    <aside class="filters-sidebar">
+                        <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+                        
+                        <div class="filter-group">
+                            <label for="filter-category">Category</label>
+                            <select id="filter-category">
+                                <option value="all">All Categories</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="UI/UX Design">UI/UX Design</option>
+                                <option value="Mobile Apps">Mobile Apps</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filter-price">Max Budget ($)</label>
+                            <input type="range" id="filter-price" min="50" max="1000" step="50" value="1000">
+                            <div class="price-val-display">$<span id="price-val">1000</span></div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filter-rating">Min Rating</label>
+                            <select id="filter-rating">
+                                <option value="0">All Ratings</option>
+                                <option value="4.5">4.5 & Above</option>
+                                <option value="4.8">4.8 & Above</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-secondary" id="reset-filters-btn" style="width: 100%;">Reset Filters</button>
+                    </aside>
+
+                    <!-- Listings Content -->
+                    <div class="marketplace-content">
+                        <div class="search-top-bar">
+                            <input type="text" id="marketplace-search" placeholder="Search services...">
+                            <span id="results-count">Showing all services</span>
+                        </div>
+
+                        <div class="cards-grid" id="marketplace-services-grid">
+                            <!-- Services populated dynamically -->
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="no-services-found" class="empty-state hidden">
+                            <i class="fa-solid fa-magnifying-glass-minus"></i>
+                            <h3>No Services Found</h3>
+                            <p>Try adjusting your filters or search keywords.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: JOBS & PROPOSALS ================= -->
+        <section id="jobs-page" class="page-view">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Explore Open Job Postings</h2>
+                    <button class="btn btn-primary" id="open-post-job-modal">+ Post New Job</button>
+                </div>
+
+                <div class="jobs-list" id="jobs-list-container">
+                    <!-- Jobs populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: SERVICE / PROJECT DETAILS ================= -->
+        <section id="service-details-page" class="page-view">
+            <div class="section-container">
+                <button class="btn btn-outline back-btn" id="back-to-market-btn">&larr; Back to Marketplace</button>
+                
+                <div class="details-layout" id="details-view-container">
+                    <!-- Dynamic Service Details Injected Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: DASHBOARD (Client & Freelancer) ================= -->
+        <section id="dashboard-page" class="page-view">
+            <div class="section-container">
+                <h2>User Dashboard</h2>
+
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="client-tab">Client View</button>
+                    <button class="tab-btn" data-tab="freelancer-tab">Freelancer View</button>
+                    <button class="tab-btn" data-tab="messages-tab">Messaging & Chat</button>
+                </div>
+
+                <!-- Client View Tab -->
+                <div id="client-tab" class="tab-content active">
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <h3>Active Projects</h3>
+                            <p class="stat-num">3</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Spent</h3>
+                            <p class="stat-num">$2,450</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Proposals Received</h3>
+                            <p class="stat-num">12</p>
+                        </div>
+                    </div>
+                    <h3>My Orders</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Project</th>
+                                    <th>Freelancer</th>
+                                    <th>Deadline</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ecommerce Web App</td>
+                                    <td>Ali Raza</td>
+                                    <td>Nov 20, 2026</td>
+                                    <td>$450</td>
+                                    <td><span class="status-badge status-in-progress">In Progress</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Landing Page Redesign</td>
+                                    <td>Sara Khan</td>
+                                    <td>Nov 15, 2026</td>
+                                    <td>$200</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Freelancer View Tab -->
+                <div id="freelancer-tab" class="tab-content">
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <h3>Active Orders</h3>
+                            <p class="stat-num">2</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Earnings</h3>
+                            <p class="stat-num">$3,890</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Overall Rating</h3>
+                            <p class="stat-num">4.9 ★</p>
+                        </div>
+                    </div>
+                    <h3>Recent Reviews</h3>
+                    <div class="reviews-list">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <strong>John Doe</strong>
+                                <span class="rating">★★★★★</span>
+                            </div>
+                            <p>"Exceptional frontend work! Delivered responsive code right on time."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messaging Tab -->
+                <div id="messages-tab" class="tab-content">
+                    <div class="chat-container">
+                        <div class="chat-sidebar">
+                            <div class="chat-user active">
+                                <strong>Ali Raza</strong>
+                                <p>Sure, I will send the updates...</p>
+                            </div>
+                            <div class="chat-user">
+                                <strong>Sara Khan</strong>
+                                <p>Thanks for the feedback!</p>
+                            </div>
+                        </div>
+                        <div class="chat-window">
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="msg msg-received">Hi! I am working on your frontend application layout right now.</div>
+                                <div class="msg msg-sent">Great! Please ensure it is fully responsive on mobile.</div>
+                            </div>
+                            <div class="chat-input-row">
+                                <input type="text" id="chat-input" placeholder="Type your message...">
+                                <button class="btn btn-primary" id="send-msg-btn">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal: Login / Register -->
+    <div class="modal-overlay hidden" id="login-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="close-login-modal">&times;</button>
+            <h3>Account Login</h3>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Post Job / Create Service -->
+    <div class="modal-overlay hidden" id="post-job-modal">
+        <div class="modal-card">
+            <button class="modal-close" id="close-post-job-modal">&times;</button>
+            <h3>Post a New Project</h3>
+            <form id="post-job-form">
+                <div class="form-group">
+                    <label for="job-title-input">Project Title</label>
+                    <input type="text" id="job-title-input" required placeholder="e.g. Build a Responsive Web Application">
+                </div>
+                <div class="form-group">
+                    <label for="job-cat-input">Category</label>
+                    <select id="job-cat-input" required>
+                        <option value="Web Development">Web Development</option>
+                        <option value="UI/UX Design">UI/UX Design</option>
+                        <option value="Mobile Apps">Mobile Apps</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="job-budget-input">Budget ($)</label>
+                    <input type="number" id="job-budget-input" required placeholder="300">
+                </div>
+                <div class="form-group">
+                    <label for="job-desc-input">Description</label>
+                    <textarea id="job-desc-input" rows="4" required placeholder="Describe your requirement..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Job</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications Dropdown Overlay -->
+    <div id="notifications-popover" class="notifications-popover hidden">
+        <h4>Notifications</h4>
+        <ul>
+            <li><i class="fa-solid fa-envelope"></i> You received a new proposal on your project.</li>
+            <li><i class="fa-solid fa-star"></i> Sara completed your order. Leave a review!</li>
+            <li><i class="fa-solid fa-circle-check"></i> System update successfully applied.</li>
+        </ul>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <a href="#" class="logo footer-logo"><i class="fa-solid fa-briefcase"></i> Work<span>Hive</span></a>
+                <p>Connecting businesses with world-class freelance experts.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <a href="#" class="nav-link" data-target="home-page">Home</a>
+                <a href="#" class="nav-link" data-target="marketplace-page">Marketplace</a>
+                <a href="#" class="nav-link" data-target="jobs-page">Jobs</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal & Terms</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Security</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 WorkHive Marketplace. Built with HTML5, CSS3 & JavaScript.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

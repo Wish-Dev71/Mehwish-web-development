@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova - Freelancer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>TechNova<span>.</span></h2>
+
+        <h4>MENU</h4>
+
+        <button onclick="showPage('home')">Dashboard</button>
+        <button onclick="showPage('profile')">My Profile</button>
+        <button onclick="showPage('create')">Create Service</button>
+        <button onclick="showPage('services')">My Services</button>
+
+        <div class="sidebar-bottom">
+            <h3>Mehwish Fatima</h3>
+            <p>Freelancer Account</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <h3>Freelancer Workspace</h3>
+            <span>Welcome Back! ✨</span>
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section id="home" class="page active">
+
+            <h1>Welcome to TechNova!</h1>
+            <p>Manage your profile and freelance services.</p>
+
+            <div class="stats">
+                <div class="stat">
+                    <h3>Total Services</h3>
+                    <h1 id="totalServices">0</h1>
+                </div>
+
+                <div class="stat">
+                    <h3>Average Rating</h3>
+                    <h1>4.9 ⭐</h1>
+                </div>
+
+                <div class="stat">
+                    <h3>Profile Status</h3>
+                    <h1>Active</h1>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Quick Actions</h2>
+                <button onclick="showPage('profile')">View Profile</button>
+                <button onclick="showPage('create')">Create New Service</button>
+                <button onclick="showPage('services')">Manage Services</button>
+            </div>
+
+        </section>
+
+        <!-- PROFILE PAGE -->
+
+        <section id="profile" class="page">
+
+            <h1>Freelancer Profile</h1>
+
+            <div class="panel profile-box">
+
+                <div class="profile-picture" id="profilePicture">MF</div>
+
+                <h2 id="displayName">Mehwish Fatima</h2>
+                <h3 id="displayTitle">Frontend Web Developer</h3>
+
+                <p id="displayBio">
+                    I create modern and responsive websites.
+                </p>
+
+                <h3>Skills</h3>
+                <p id="displaySkills">HTML, CSS, JavaScript</p>
+
+                <p>Experience: <span id="displayExperience">Beginner</span></p>
+
+                <p>Starting Price: $<span id="displayPrice">15</span></p>
+
+                <p>Rating: ⭐ 4.9</p>
+
+                <button onclick="showPage('edit')">Edit Profile</button>
+
+            </div>
+
+        </section>
+
+        <!-- EDIT PROFILE PAGE -->
+
+        <section id="edit" class="page">
+
+            <h1>Edit Profile</h1>
+
+            <div class="panel">
+
+                <form id="profileForm">
+
+                    <label>Full Name</label>
+                    <input type="text" id="name" required>
+
+                    <label>Professional Title</label>
+                    <input type="text" id="title" required>
+
+                    <label>About / Bio</label>
+                    <textarea id="bio" required></textarea>
+
+                    <label>Skills</label>
+                    <input type="text" id="skills" required>
+
+                    <label>Experience</label>
+                    <input type="text" id="experience" required>
+
+                    <label>Starting Price</label>
+                    <input type="number" id="price" min="1" required>
+
+                    <label>Profile Picture</label>
+                    <input type="file" id="profileImage" accept="image/*">
+
+                    <button type="submit">Save Profile</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- CREATE SERVICE PAGE -->
+
+        <section id="create" class="page">
+
+            <h1 id="formHeading">Create a Service</h1>
+
+            <div class="panel">
+
+                <form id="serviceForm">
+
+                    <input type="hidden" id="editId">
+
+                    <label>Service Title</label>
+                    <input type="text" id="serviceTitle"
+                        placeholder="Enter service title" required minlength="5">
+
+                    <label>Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option>Web Development</option>
+                        <option>Graphic Design</option>
+                        <option>UI/UX Design</option>
+                        <option>Digital Marketing</option>
+                        <option>Content Writing</option>
+                    </select>
+
+                    <label>Description</label>
+                    <textarea id="description"
+                        placeholder="Describe your service" required minlength="20"></textarea>
+
+                    <label>Price ($)</label>
+                    <input type="number" id="servicePrice" min="1" required>
+
+                    <label>Delivery Time</label>
+                    <select id="delivery" required>
+                        <option value="">Select Delivery Time</option>
+                        <option>1 Day</option>
+                        <option>2 Days</option>
+                        <option>3 Days</option>
+                        <option>5 Days</option>
+                        <option>7 Days</option>
+                        <option>14 Days</option>
+                    </select>
+
+                    <label>Skills / Tags</label>
+                    <input type="text" id="tags"
+                        placeholder="HTML, CSS, JavaScript" required>
+
+                    <label>Service Image</label>
+                    <input type="file" id="serviceImage" accept="image/*">
+
+                    <img id="imagePreview" class="preview hidden" alt="Service preview">
+
+                    <button type="submit" id="submitButton">
+                        Publish Service
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- MY SERVICES PAGE -->
+
+        <section id="services" class="page">
+
+            <h1>My Services</h1>
+            <p>Manage all your freelance services here.</p>
+
+            <div id="servicesContainer" class="services-container"></div>
+
+        </section>
+
+        <!-- SERVICE DETAILS PAGE -->
+
+        <section id="details" class="page">
+
+            <h1>Service Details</h1>
+
+            <div class="panel" id="detailsContainer"></div>
+
+            <button onclick="showPage('services')">Back to Services</button>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

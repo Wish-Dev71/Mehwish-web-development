@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODIORA | Find Jobs</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb;color:#222}
+header{background:#0f172a;color:#fff;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header h1{font-size:22px} header h1 span{color:#22d3ee}
+nav button{background:#fff;border:none;padding:8px 14px;margin:3px;border-radius:20px;cursor:pointer;font-weight:bold}
+nav button.active{background:#22d3ee}
+.container{max-width:1100px;margin:auto;padding:20px}
+.hero{background:#fff;padding:20px;border-radius:12px;text-align:center;margin-bottom:20px}
+.hero h2{font-size:26px;margin-bottom:8px}
+.search-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:15px}
+.search-bar input,.search-bar select{padding:10px;border:1px solid #ccc;border-radius:8px;flex:1;min-width:160px}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card .tag{background:#e0f2fe;color:#0369a1;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.card h3{margin:10px 0 6px}
+.card p{font-size:14px;color:#555;margin:4px 0}
+.skills span{background:#f1f5f9;padding:4px 8px;border-radius:6px;font-size:12px;display:inline-block;margin:3px 3px 0 0}
+.card button{margin-top:12px;width:100%;padding:10px;border:none;border-radius:8px;cursor:pointer;font-weight:bold}
+.btn-details{background:#0f172a;color:#fff}
+.btn-apply{background:#22d3ee}
+.section{display:none;background:#fff;padding:20px;border-radius:12px;margin-top:20px}
+.section.active{display:block}
+form input,form textarea,form select{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+form button{background:#0f172a;color:#fff;padding:12px;border:none;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}
+.proposal-item{border:1px solid #ddd;padding:12px;border-radius:10px;margin:10px 0;display:flex;justify-content:space-between;flex-wrap:wrap}
+.Pending{color:#d97706;font-weight:bold}.Accepted{color:green;font-weight:bold}.Rejected{color:red;font-weight:bold}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;justify-content:center;align-items:center;padding:15px}
+.modal-content{background:#fff;max-width:600px;width:100%;padding:20px;border-radius:12px;max-height:90vh;overflow:auto}
+.close{float:right;cursor:pointer;font-size:20px}
+@media(max-width:600px){header{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CODIORA <span>| Our Code Builds Your Vision</span></h1>
+  <nav>
+    <button class="active" onclick="showPage('jobs',this)">Find Jobs</button>
+    <button onclick="showPage('postjob',this)">Post a Job</button>
+    <button onclick="showPage('myproposals',this)">My Proposals</button>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- FIND JOBS -->
+  <div id="jobs-page">
+    <div class="hero">
+      <h2>Find Your Next Project 🚀</h2>
+      <p>Clients posting jobs and Freelancers applying — all in one place.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search jobs... e.g. Website" onkeyup="filterJobs()">
+        <select id="categoryFilter" onchange="filterJobs()">
+          <option value="All">All Categories</option>
+          <option value="Web Development">Web Development</option>
+          <option value="Design">Design</option>
+          <option value="App Development">App Development</option>
+        </select>
+      </div>
+    </div>
+    <div class="jobs" id="jobList"></div>
+    <p id="emptyMsg" style="text-align:center;display:none;margin-top:20px">No jobs found 😔 Try different search.</p>
+  </div>
+
+  <!-- POST A JOB -->
+  <div id="postjob" class="section">
+    <h2>Post a Job - For Clients</h2>
+    <form onsubmit="return postJob(event)">
+      <input id="pj-title" placeholder="Job Title *" required>
+      <select id="pj-category"><option>Web Development</option><option>Design</option><option>App Development</option></select>
+      <input id="pj-budget" placeholder="Budget e.g. $500 *" required>
+      <input id="pj-skills" placeholder="Required Skills e.g. HTML, CSS, JS *" required>
+      <textarea id="pj-desc" placeholder="Project Description *" required></textarea>
+      <button type="submit">Post Job</button>
+    </form>
+    <p id="postMsg" style="color:green;margin-top:10px"></p>
+  </div>
+
+  <!-- MY PROPOSALS -->
+  <div id="myproposals" class="section">
+    <h2>My Proposals</h2>
+    <div id="proposalList"><p>No proposals yet. Apply to a job first.</p></div>
+  </div>
+</div>
+
+<!-- JOB DETAILS MODAL -->
+<div class="modal" id="detailsModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('detailsModal')">&times;</span>
+    <div id="detailsContent"></div>
+  </div>
+</div>
+
+<!-- PROPOSAL MODAL -->
+<div class="modal" id="proposalModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('proposalModal')">&times;</span>
+    <h2>Submit Proposal</h2>
+    <p id="proposalJobTitle" style="color:#555;margin-bottom:10px"></p>
+    <form onsubmit="return submitProposal(event)">
+      <textarea id="coverLetter" placeholder="Cover Letter *" required></textarea>
+      <input id="proposedPrice" type="number" placeholder="Proposed Price ($) *" required>
+      <input id="deliveryTime" placeholder="Delivery Time e.g. 7 days *" required>
+      <input id="relevantSkills" placeholder="Relevant Skills / Experience *" required>
+      <button type="submit">Submit Proposal</button>
+    </form>
+  </div>
+</div>
+
+<script>
+let jobs=[
+{id:1,title:"Build a Portfolio Website",category:"Web Development",budget:"$300",skills:["HTML","CSS","JavaScript"],desc:"Need a modern responsive portfolio website with 5 pages.",date:"Nov 14, 2026",proposals:4},
+{id:2,title:"Design a Logo for Coffee Brand",category:"Design",budget:"$120",skills:["Figma","Illustrator"],desc:"Create a clean, minimal logo for a coffee shop brand.",date:"Nov 13, 2026",proposals:8},
+{id:3,title:"E-commerce App UI",category:"App Development",budget:"$800",skills:["Flutter","UI/UX"],desc:"Design and develop UI for an e-commerce mobile app.",date:"Nov 12, 2026",proposals:2},
+{id:4,title:"Landing Page for CODIORA",category:"Web Development",budget:"$250",skills:["HTML","CSS","JS"],desc:"High-converting landing page for CODIORA internship program.",date:"Nov 11, 2026",proposals:5},
+];
+let proposals=[];
+let currentJob=null;
+
+function renderJobs(list=jobs){
+  const box=document.getElementById('jobList');
+  document.getElementById('emptyMsg').style.display=list.length? 'none':'block';
+  box.innerHTML=list.map(j=>`
+  <div class="card">
+    <span class="tag">${j.category}</span>
+    <h3>${j.title}</h3>
+    <p><b>Budget:</b> ${j.budget} | <b>Posted:</b> ${j.date}</p>
+    <p>${j.desc}</p>
+    <div class="skills">${j.skills.map(s=>`<span>${s}</span>`).join('')}</div>
+    <p>📩 ${j.proposals} Proposals</p>
+    <button class="btn-details" onclick="openDetails(${j.id})">View Details</button>
+    <button class="btn-apply" onclick="openProposal(${j.id})">Apply Now</button>
+  </div>`).join('');
+}
+function filterJobs(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const cat=document.getElementById('categoryFilter').value;
+  const filtered=jobs.filter(j=>(j.title.toLowerCase().includes(q)||j.desc.toLowerCase().includes(q)) && (cat==="All"||j.category===cat));
+  renderJobs(filtered);
+}
+function showPage(id,btn){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('jobs-page').style.display=id==='jobs'?'block':'none';
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  if(id!=='jobs') document.getElementById(id).classList.add('active');
+}
+function openDetails(id){
+  const j=jobs.find(x=>x.id===id);
+  document.getElementById('detailsContent').innerHTML=`
+  <span class="tag">${j.category}</span>
+  <h2 style="margin:10px 0">${j.title}</h2>
+  <p><b>Budget:</b> ${j.budget}</p><p><b>Category:</b> ${j.category}</p>
+  <p><b>Required Skills:</b> ${j.skills.join(', ')}</p>
+  <p><b>Project Description:</b> ${j.desc}</p>
+  <p><b>Posted Date:</b> ${j.date}</p><p><b>Number of Proposals:</b> ${j.proposals}</p>
+  <button style="background:#22d3ee;padding:10px;width:100%;border:none;border-radius:8px;font-weight:bold;margin-top:10px" onclick="closeModal('detailsModal');openProposal(${j.id})">Apply Now</button>`;
+  document.getElementById('detailsModal').style.display='flex';
+}
+function openProposal(id){
+  currentJob=jobs.find(x=>x.id===id);
+  document.getElementById('proposalJobTitle').innerText="Applying for: "+currentJob.title;
+  document.getElementById('proposalModal').style.display='flex';
+}
+function closeModal(id){document.getElementById(id).style.display='none';}
+function postJob(e){
+  e.preventDefault();
+  const title=document.getElementById('pj-title').value;
+  const category=document.getElementById('pj-category').value;
+  const budget=document.getElementById('pj-budget').value;
+  const skills=document.getElementById('pj-skills').value.split(',').map(s=>s.trim());
+  const desc=document.getElementById('pj-desc').value;
+  if(!title||!budget||!desc){alert("Please fill all required fields");return false;}
+  jobs.unshift({id:Date.now(),title,category,budget,skills,desc,date:"Today",proposals:0});
+  renderJobs(); document.getElementById('postMsg').innerText="✅ Job Posted Successfully!";
+  e.target.reset(); showPage('jobs',document.querySelector('nav button')); return false;
+}
+function submitProposal(e){
+  e.preventDefault();
+  const cover=document.getElementById('coverLetter').value;
+  const price=document.getElementById('proposedPrice').value;
+  const time=document.getElementById('deliveryTime').value;
+  const skills=document.getElementById('relevantSkills').value;
+  if(cover.length<20){alert("Cover letter should be at least 20 characters");return false;}
+  if(!price||!time||!skills){alert("Fill all fields");return false;}
+  proposals.push({job:currentJob.title,price,time,skills,status:"Pending"});
+  currentJob.proposals++; renderJobs(); renderProposals();
+  closeModal('proposalModal'); e.target.reset(); alert("✅ Proposal Submitted!"); showPage('myproposals',document.querySelectorAll('nav button')[2]); return false;
+}
+function renderProposals(){
+  const box=document.getElementById('proposalList');
+  if(!proposals.length) return;
+  box.innerHTML=proposals.map((p,i)=>`
+  <div class="proposal-item"><div><b>${p.job}</b><br>Price: $${p.price} | Delivery: ${p.time}<br>Skills: ${p.skills}</div>
+  <span class="${p.status}">${p.status}</span></div>`).join('');
+}
+renderJobs();
+</script>
+</body>
+</html>
